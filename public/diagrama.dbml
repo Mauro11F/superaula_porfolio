@@ -1,0 +1,123 @@
+table Persona
+{
+   id int [pk, increment]
+
+   nombre varchar(80)
+   apellido varchar(80)
+   dni varchar(8)
+   genero enum('masculino', 'femenino', 'Otro')
+   fechaNacimiento date
+   fechaAlta datetime
+   fechaBaja datetime
+   foto varchar(255)
+   estado enum('activo', 'inactivo')
+}
+table Personal
+{
+   id int [pk, increment]
+   fkPersona int [ref: > Persona.id]
+   fkUser int [ref: > Users.id]
+   
+   email varchar(100)
+   direccion varchar(255)
+   telefono varchar(15)
+}
+table Formacion
+{
+   id int [pk, increment]
+   fkPersonal int [ref: > Personal.id]
+
+   titulo varchar(100)
+   institucion varchar(100)
+   archivo varchar(255)
+}
+table Alumno
+{
+   id int [pk, increment]
+   fkPersona int [ref: > Persona.id]
+
+   grupoSanguineo enum('A+', 'A-', 'B+', 'B-', 'AB+', 'AB-', 'O+', 'O-')
+}
+// relacion N:M tabla intermedia
+table AlumnoTutor
+{
+   fkAlumno int [ref: > Alumno.id]
+   fkTutor int [ref: > Tutor.id]
+
+   // Definir la clave primaria compuesta
+   indexes {
+      (fkAlumno, fkTutor) [pk]
+   }
+}
+table Tutor
+{
+   id int [pk, increment]
+   fkPersona int [ref: > Persona.id]
+
+   tipoTutor enum('Padre', 'Madre', 'Tio/a', 'Hermano/a', 'Otro')
+   email varchar(100)
+   direccion varchar(255)
+   telefono varchar(15)
+}
+
+// Spatie gestion de permisos y roles
+table Users
+{
+   id int [pk, increment]
+
+   email varchar(100)
+   password varchar(255)
+}
+// Spatie gestion de permisos y roles
+
+table registro_medicos
+{
+   id int [pk, increment]
+   fkAlumno int [ref: > Alumno.id]
+
+   tipoArchivo enum('calendario_vacunacion', 'certificado_discapacidad', 'otros' )
+   descripcion varchar(100)
+   archivo varchar(255)
+   fechaAlta timestamp
+}
+
+table cohorte
+{
+   id int [pk, increment]
+   
+   cicloLectivo varchar(100)
+}
+table curso
+{
+   id int [pk, increment]
+   
+   nombreCurso enum('1A', '1B', '2A', '2B', '3A', '3B', '4A', '4B', '5A', '5B', '6A', '6B', '7A', '7B','Taller')
+}
+table materia
+{
+   id int [pk, increment]
+   
+   nombreMateria enum('Matematica', 'Lengua', 'Ingles', 'Historia', 'Geografia', 'Biologia', 'Fisica', 'Quimica', 'Educacion Fisica', 'Musica', 'Arte', 'Tecnologia', 'Tejido')
+}
+
+table designacion
+{
+   id int [pk, increment]
+   fkCohorte int [ref: > cohorte.id]
+   fkCurso int [ref: > curso.id]
+   fkMateria int [ref: > materia.id]
+   fkPersonal int [ref: > Personal.id]
+   turno enum('Manana', 'Tarde')
+   nombreAdmin varchar(100)
+}
+
+
+//table informes_pedagogicos
+//{
+//   id int [pk, increment]
+//   fkMatricula int [ref: > Matricula.id]
+//   fkDesignacion int [ref: > designacion.id]
+   
+//   turno enum('Manana', 'Tarde')
+//   nombreAdmin varchar(100)
+//}
